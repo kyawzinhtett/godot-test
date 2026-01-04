@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://4b4uncdeywau"]
+
+[ext_resource type="Script" uid="uid://dogrwbmr8h6yw" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://2t77ov2cjjlg" path="res://parallax_background.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+position = Vector2(9, -5)
+script = ExtResource("1_ig7tw")
+
+[node name="Play" type="Button" parent="."]
+offset_left = 504.0
+offset_top = 252.0
+offset_right = 604.0
+offset_bottom = 302.0
+text = "Play"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Quit" type="Button" parent="."]
+anchors_preset = -1
+offset_left = 503.0
+offset_top = 329.0
+offset_right = 603.0
+offset_bottom = 379.0
+text = "Quit"
+metadata/_edit_use_anchors_ = true
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_0xm2m")]
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
